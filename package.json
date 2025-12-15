@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@visualizevalue/mint-app-base": "^0.1.114",
-    "nuxt": "^3.18.1",
+    "nuxt": "^3.20.2",
     "vue": "latest",
     "vue-feather": "^2.0.0",
     "vue-router": "latest"
