@@ -1,0 +1,101 @@
+@font-face {
+    font-family: "Routed Gothic Half Italic";
+    font-style:  regular;
+    font-display: swap;
+    src: url("/fonts/routed-gothic-half-italic.woff2") format("woff2"),
+}
+
+:root {
+    --background: #12141A;
+    --background-semi: #12141ae9;
+    --color: #fff;
+    --primary: #E84AA9;
+    --muted: #fff;
+
+    --border-color: var(--primary);
+    --border-width: 1px;
+
+    --font-base: 0.8rem;
+    --font-family: Routed Gothic Half Italic, serif;
+    --font-weight: 400;
+    --text-transform: uppercase;
+    --letter-spacing: -.03vw;
+
+    --button-background: var(--background);
+    --button-background-highlight: var(--primary);
+
+    --card-background: var(--background);
+    --card-background-highlight: var(--primary);
+
+    --content-width: 50rem;
+    --content-width-lg: 72rem;
+
+    --shadow-1: rgba(139, 193, 255, 0.05);
+    --shadow-2: rgba(153, 182, 255, 0.05);
+    --shadow-3: rgba(192, 202, 255, 0.07);
+
+    --font-xs: calc(var(--font-base) * 0.8);
+
+}
+
+.card-link {
+    box-shadow: 0 0.15rem 2rem 1rem var(--shadow-1);
+    animation: gradient 7s infinite alternate;
+}
+.card {
+    box-shadow: 0 0.15rem 2rem 1rem var(--shadow-1);
+    animation: gradient 7s infinite alternate;
+}
+.button {
+    box-shadow: 0 0.15rem 2rem 1rem var(--shadow-1);
+    animation: gradient 7s infinite alternate;
+    position: relative;
+    border: none !important;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -5px;
+        right: -5px;
+        border-top: var(--border-width) solid var(--border-color);
+        border-bottom: var(--border-width) solid var(--border-color);
+        pointer-events: none;
+        z-index: 1;
+      }
+    
+      &::after {
+        content: "";
+        position: absolute;
+        top: -5px;
+        bottom: -5px;
+        left: 0;
+        right: 0;
+        border-left: var(--border-width) solid var(--border-color);
+        border-right: var(--border-width) solid var(--border-color);
+        pointer-events: none;
+        z-index: 1;
+      }
+    
+      &:has(> a:--highlight) {
+        background: var(--card-background-highlight);
+        border-color: var(--card-border-color-highlight);
+      }
+}
+
+button.link {
+    line-height: var(--ui-line-height) !important;
+}
+
+@keyframes gradient {
+    0% {
+        box-shadow: 0 0.15rem 2rem 1rem var(--shadow-1);
+    }
+    50% {
+        box-shadow: -0.5rem -0.5rem 2rem 1rem var(--shadow-2);
+    }
+    100% {
+        box-shadow: 0.15rem 0.5rem 2rem 1.4rem var(--shadow-3);
+    }
+}
